@@ -1,0 +1,19 @@
+#include <stdio.h>
+
+double average(double a, double b)
+{
+    return (a + b) / 2.0;
+}
+
+int main(void)
+{
+    double a, b;
+
+    printf("Вводите пары чисел (для завершения введите нечисловой символ):\n");
+
+    while (scanf("%lf %lf", &a, &b) == 2) {
+        printf("Среднее арифметическое: %.4f\n", average(a, b));
+    }
+
+    return 0;
+}
