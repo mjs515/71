@@ -1,0 +1,34 @@
+#include <stdio.h>
+#include <ctype.h>
+
+int main(void)
+{
+    int c;
+    int total = 0;          // общее количество обработанных символов
+    int count = 0;          // количество чисел длиной ровно 3 цифры
+    int digit_len = 0;      // текущая длина последовательности цифр
+
+    while ((c = getchar()) != EOF) {
+        total++;
+
+        if (isdigit(c)) {
+            digit_len++;
+        } else {
+            // конец последовательности цифр
+            if (digit_len == 3) {
+                count++;
+            }
+            digit_len = 0;
+        }
+    }
+
+    // проверка на случай, если поток закончился цифрой
+    if (digit_len == 3) {
+        count++;
+    }
+
+    printf("Количество чисел длиной ровно 3 цифры: %d\n", count);
+    printf("Общее количество обработанных символов: %d\n", total);
+
+    return 0;
+}
