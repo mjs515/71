@@ -1,0 +1,46 @@
+
+#include <stdio.h>
+
+int recursive(int n)
+{
+    if (n == 0)
+        return 0;
+
+    return n + recursive(n - 1);
+}
+
+int iterative(int n)
+{
+    int sum = 0;
+
+    for (int i = 1; i <= n; i++)
+    {
+        sum += i;
+    }
+
+    return sum;
+}
+
+int main(void)
+{
+    int n;
+
+    printf("Enter N: ");
+
+    if (scanf("%d", &n) == EOF)
+    {
+        printf("EOF error\n");
+        return 1;
+    }
+
+    if (n < 0)
+    {
+        printf("Error\n");
+        return 1;
+    }
+
+    printf("Recursive result: %d\n", recursive(n));
+    printf("Iterative result: %d\n", iterative(n));
+
+    return 0;
+}
