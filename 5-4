@@ -1,0 +1,50 @@
+#include <stdio.h>
+
+int main(void)
+{
+    double arr[8];
+    double sum = 0.0;
+    int i;
+    int result;
+    int count = 0;
+
+    printf("Введите 8 чисел:\n");
+
+    // Считываем ровно 8 чисел с защитой от EOF и ошибок
+    while (count < 8) {
+        result = scanf("%lf", &arr[count]);
+
+        if (result == EOF) {
+            printf("\nОбнаружен EOF. Введено чисел: %d из 8. Программа завершена.\n", count);
+            return 0;
+        }
+
+        if (result != 1) {
+            printf("Ошибка ввода! Введите число:\n");
+            // Очищаем буфер от некорректного ввода
+            while (getchar() != '\n' && getchar() != EOF);
+            continue;
+        }
+
+        count++;
+    }
+
+    // Вывод исходного массива
+    printf("Исходный массив:\n");
+    for (i = 0; i < 8; i++) {
+        printf("%.2f ", arr[i]);
+    }
+    printf("\n");
+
+    // Вычисление суммы положительных элементов
+    for (i = 0; i < 8; i++) {
+        if (arr[i] > 0) {
+            sum = sum + arr[i];
+        }
+    }
+
+    // Вывод результата
+    printf("Сумма положительных элементов: %.2f\n", sum);
+
+    return 0;
+}
