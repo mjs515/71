@@ -1,0 +1,31 @@
+
+#include <stdio.h>
+
+void average(double *a, double *b)
+{
+    double s;
+
+    s = (*a + *b) / 2;
+
+    *a = s;
+    *b = s;
+}
+
+int main(void)
+{
+    double a, b;
+
+    if (scanf("%lf %lf", &a, &b) == EOF)
+    {
+        printf("EOF error\n");
+        return 1;
+    }
+
+    printf("Исходные значения: a = %.2lf, b = %.2lf\n", a, b);
+
+    average(&a, &b);
+
+    printf("Измененные значения: a = %.2lf, b = %.2lf\n", a, b);
+
+    return 0;
+}
