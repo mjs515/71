@@ -1,0 +1,42 @@
+#include <stdio.h>
+
+int main(void)
+{
+    int N;
+    double sum;
+    int i;
+    int result;
+
+    printf("Введите количество слагаемых N (N > 0):\n");
+
+    while (1) {
+        result = scanf("%d", &N);
+
+        if (result == EOF) {                // Достигнут конец ввода (Ctrl+D / Ctrl+Z)
+            printf("\nВвод завершён (EOF).\n");
+            break;
+        }
+
+        if (result != 1) {                  // Введено не число
+            printf("Ошибка ввода. Программа завершена.\n");
+            break;
+        }
+
+        if (N <= 0) {                       // Введено число ≤ 0
+            printf("N должно быть больше 0. Программа завершена.\n");
+            break;
+        }
+
+        // Если дошли сюда — N корректное
+        sum = 0.0;
+
+        for (i = 1; i <= N; i++) {
+            sum = sum + 1.0 / (i * i * i);
+        }
+
+        printf("SUM: %.6f\n", sum);
+        printf("Введите количество слагаемых N (N > 0):\n");
+    }
+
+    return 0;
+}
