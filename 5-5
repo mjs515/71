@@ -1,0 +1,49 @@
+
+#include <stdio.h>
+
+// Функция вычисления значения по формуле
+double calc(double a, double b)
+{
+    return (a * a * a + b * b * b) / (a + b);
+}
+
+int main()
+{
+    double a, b;
+    int result;
+
+    printf("Vvedite pary chisel a i b:\n");
+    printf("Dlya zaversheniya vvedite EOF.\n\n");
+
+    while (1)
+    {
+        printf("a b: ");
+
+        // Проверка корректности ввода и EOF
+        result = scanf("%lf %lf", &a, &b);
+
+        if (result == EOF)
+        {
+            printf("\nVvod zavershen (EOF).\n");
+            break;
+        }
+
+        if (result != 2)
+        {
+            printf("Oshibka: vvedite dva chisla!\n");
+            break;
+        }
+
+        // Защита от деления на ноль
+        if (a + b == 0.0)
+        {
+            printf("Oshibka: a + b ne dolzhno byt ravno 0!\n");
+            continue;
+        }
+
+        // Вызов функции и вывод результата
+        printf("Result = %.4f\n\n", calc(a, b));
+    }
+
+    return 0;
+}
