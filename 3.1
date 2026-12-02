@@ -1,0 +1,33 @@
+#include <stdio.h>
+
+double average(double a, double b)
+{
+    return (a + b) / 2.0;
+}
+
+int main(void)
+{
+    double a, b;
+    int result;
+
+    printf("Вводите пары чисел (для завершения нажмите Ctrl+D или введите нечисловой символ):\n");
+
+    while (1) {
+        result = scanf("%lf %lf", &a, &b);
+
+        if (result == EOF) {          // Достигнут конец ввода (EOF)
+            printf("\nВвод завершён (EOF).\n");
+            break;
+        }
+
+        if (result != 2) {            // Некорректный ввод (не два числа)
+            printf("Ошибка ввода. Программа завершена.\n");
+            break;
+        }
+
+        // Если дошли сюда — оба числа успешно считаны
+        printf("Среднее арифметическое: %.4f\n", average(a, b));
+    }
+
+    return 0;
+}
